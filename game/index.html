@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crash Yard — build it, break it</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #1c2733;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #toolbar { position: fixed; left: 10px; top: 64px; width: 148px; z-index: 5;
+    background: rgba(20, 28, 38, 0.88); border-radius: 12px; padding: 10px;
+    color: #eef3f7; box-shadow: 0 4px 18px rgba(0,0,0,0.35); }
+  #toolbar h2 { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: #9fb4c4; margin: 8px 2px 6px; }
+  #toolbar h2:first-child { margin-top: 0; }
+  #toolbar button { display: block; width: 100%; text-align: left; margin: 0 0 6px;
+    padding: 7px 9px; border: 1px solid #3a4a5a; border-radius: 8px; cursor: pointer;
+    background: #2a3948; color: #eef3f7; font-size: 13px; }
+  #toolbar button:hover { background: #38506a; }
+  #toolbar button.active { background: #e8a33d; border-color: #e8a33d; color: #241a05; font-weight: 700; }
+  #toolbar button .key { float: right; opacity: 0.6; font-size: 11px; }
+  #topbar { position: fixed; left: 0; right: 0; top: 0; height: 52px; z-index: 5;
+    display: flex; align-items: center; gap: 10px; padding: 0 14px;
+    background: rgba(20, 28, 38, 0.88); color: #eef3f7; }
+  #topbar .brand { font-weight: 800; font-size: 19px; letter-spacing: 0.02em; }
+  #topbar .brand span { color: #e8a33d; }
+  #topbar .challenges { display: flex; gap: 6px; margin-left: 12px; }
+  #topbar .challenges button, #topbar .act { padding: 6px 10px; border-radius: 8px;
+    border: 1px solid #3a4a5a; background: #2a3948; color: #eef3f7; cursor: pointer; font-size: 13px; }
+  #topbar .challenges button.active { background: #e8a33d; border-color: #e8a33d; color: #241a05; font-weight: 700; }
+  #topbar .spacer { flex: 1; }
+  #score { font-size: 15px; font-weight: 700; }
+  #score small { font-weight: 400; color: #9fb4c4; }
+  #message { position: fixed; left: 50%; top: 62px; transform: translateX(-50%); z-index: 5;
+    background: rgba(20, 28, 38, 0.85); color: #ffe9b8; padding: 7px 16px; border-radius: 999px;
+    font-size: 13.5px; max-width: 72%; text-align: center; pointer-events: none; }
+  #overlay { position: fixed; inset: 0; z-index: 10; display: flex; align-items: center; justify-content: center;
+    background: rgba(12, 18, 26, 0.55); }
+  #overlay.hidden { display: none; }
+  #overlay .card { background: #22303e; color: #eef3f7; border-radius: 16px; padding: 30px 36px;
+    text-align: center; max-width: 520px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
+  #overlay .card h1 { margin: 0 0 6px; font-size: 40px; letter-spacing: 0.01em; }
+  #overlay .card h1 span { color: #e8a33d; }
+  #overlay .card p { margin: 8px 0; color: #c3d2de; font-size: 15px; line-height: 1.5; }
+  #overlay .card .row { margin-top: 18px; display: flex; gap: 10px; justify-content: center; }
+  #overlay .card button { padding: 10px 18px; border-radius: 10px; border: 1px solid #3a4a5a;
+    background: #e8a33d; color: #241a05; font-weight: 700; font-size: 15px; cursor: pointer; }
+  #overlay .card button.ghost { background: #2a3948; color: #eef3f7; font-weight: 400; }
+  #hint { position: fixed; right: 12px; bottom: 10px; z-index: 5; color: rgba(255,255,255,0.85);
+    font-size: 12px; text-shadow: 0 1px 3px rgba(0,0,0,0.6); text-align: right; line-height: 1.5; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Crash Yard: a physics sandbox. Build structures from beams, crates and balls, then knock them down."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="topbar">
+  <div class="brand">CRASH <span>YARD</span></div>
+  <div class="challenges" id="challenges"></div>
+  <div class="spacer"></div>
+  <button class="act" id="wreckBtn">Wrecking Ball (3)</button>
+  <button class="act" id="soundBtn">Sound: on</button>
+  <div id="score">Score 0 <small>· Best 0</small></div>
+</div>
+<div id="toolbar"></div>
+<div id="message"></div>
+<div id="overlay"><div class="card" id="overlayCard"></div></div>
+<div id="hint">Drag a beam to place it · Grab and fling parts<br>1–8 parts · G grab · E erase · F freeze · B wrecking ball · R restart · Space pause</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
